@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Nika Jakopanec – Portfolio</title>
+<!-- Source of Nika_Jakopanec_Portfolio.pdf. Open in Chrome → Print → Save as PDF (landscape, no margins, background graphics on). -->
+<style>
+  @page { size: A4 landscape; margin: 0; }
+  :root { --blue: #c5dbe9; --blue-soft: #e6f0f7; --accent: #3d6e91; --ink: #1d2733; --muted: #5b6875; --line: #dce6ee; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; color: var(--ink); background: #ddd; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .page { width: 297mm; height: 210mm; background: #fff; margin: 8mm auto; overflow: hidden; position: relative; page-break-after: always; break-after: page; }
+  @media print { body { background: #fff; } .page { margin: 0; } }
+
+  .eyebrow { font-size: 8.5pt; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--accent); }
+  .foot { position: absolute; left: 16mm; right: 16mm; bottom: 9mm; display: flex; justify-content: space-between; font-size: 8pt; color: var(--muted); }
+
+  /* Cover */
+  .cover { display: grid; grid-template-columns: 1fr 1.15fr; background: var(--blue-soft); }
+  .cover .text { padding: 30mm 0 0 20mm; display: flex; flex-direction: column; }
+  .cover h1 { font-size: 50pt; line-height: .95; font-weight: 300; color: var(--accent); text-transform: uppercase; margin: 6mm 0 7mm; }
+  .cover h1 strong { display: block; font-weight: 700; color: var(--ink); }
+  .cover p.lead { font-size: 13pt; color: #34414e; max-width: 105mm; line-height: 1.45; }
+  .cover .contact { margin-top: auto; margin-bottom: 20mm; font-size: 10pt; line-height: 1.7; color: #34414e; }
+  .cover .art { position: relative; }
+  .cover .art img { position: absolute; object-fit: cover; border-radius: 5mm; border: 1.2mm solid #fff; }
+  .cover .a1 { left: 4mm; top: 22mm; width: 92mm; height: 128mm; border-radius: 46mm 46mm 5mm 5mm !important; }
+  .cover .a2 { right: 18mm; top: 16mm; width: 70mm; height: 62mm; }
+  .cover .a3 { right: 26mm; bottom: 22mm; width: 74mm; height: 82mm; }
+
+  /* Contents */
+  .toc { padding: 22mm 20mm; }
+  .toc h2 { font-size: 28pt; margin: 3mm 0 10mm; }
+  .toc ol { list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: 7mm 9mm; }
+  .toc li { display: grid; grid-template-columns: 26mm 1fr; gap: 4mm; align-items: center; }
+  .toc img { width: 26mm; height: 20mm; object-fit: cover; border-radius: 2mm; background: #11161c; }
+  .toc .n { font-size: 8pt; color: var(--accent); font-weight: 700; }
+  .toc .t { font-size: 10.5pt; font-weight: 700; line-height: 1.25; }
+  .toc .s { font-size: 8.5pt; color: var(--muted); }
+
+  /* Project pages */
+  .project { display: grid; grid-template-columns: 78mm 1fr; }
+  .project .info { padding: 20mm 10mm 20mm 16mm; display: flex; flex-direction: column; gap: 5mm; border-right: .3mm solid var(--line); }
+  .project h2 { font-size: 21pt; line-height: 1.12; }
+  .project .desc { font-size: 10pt; line-height: 1.55; color: #34414e; }
+  .tags { list-style: none; display: flex; flex-wrap: wrap; gap: 1.6mm; }
+  .tags li { border: .25mm solid var(--line); border-radius: 10mm; padding: .7mm 3mm; font-size: 8.5pt; background: var(--blue-soft); }
+  .num { font-size: 52pt; font-weight: 700; color: var(--blue); line-height: 1; margin-top: auto; margin-bottom: 8mm; }
+  .gallery { padding: 12mm 12mm 18mm 10mm; display: grid; gap: 4mm; min-height: 0; }
+  .gallery figure { position: relative; overflow: hidden; border-radius: 2.5mm; background: #11161c; min-height: 0; }
+  .gallery img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .gallery figure.contain img { object-fit: contain; }
+  .gallery figure.contain.light { background: #eef3f7; }
+  .gallery figcaption { position: absolute; left: 2.5mm; bottom: 2.5mm; background: rgba(255,255,255,.92); font-size: 7.5pt; padding: .6mm 2.4mm; border-radius: 10mm; }
+  .gallery figure.video::after { content: "▶ video on website"; position: absolute; right: 2.5mm; top: 2.5mm; background: var(--accent); color: #fff; font-size: 7pt; padding: .6mm 2.4mm; border-radius: 10mm; }
+  .g1 { grid-template: 1fr / 1fr; }
+  .g2 { grid-template: 1fr 1fr / 1fr; }
+  .g3 { grid-template: 1.4fr 1fr / 1fr 1fr; } .g3 figure:first-child { grid-column: span 2; }
+  .g4 { grid-template: 1.4fr 1fr / 1fr 1fr 1fr; } .g4 figure:first-child { grid-column: span 3; }
+
+  /* Back page */
+  .back { background: var(--ink); color: #fff; display: grid; place-items: center; text-align: center; }
+  .back h2 { font-size: 34pt; font-weight: 300; }
+  .back a { color: var(--blue); text-decoration: none; }
+  .back .mail { font-size: 22pt; margin: 8mm 0 5mm; display: block; }
+  .back p { color: #b8c6d2; font-size: 11pt; line-height: 1.8; }
+</style>
+</head>
+<body>
+
+<section class="page cover">
+  <div class="text">
+    <p class="eyebrow">Portfolio · 2026</p>
+    <h1>Nika <strong>Jakopanec</strong></h1>
+    <p class="lead">Junior 3D &amp; Visual Designer. 3D models, characters, game UI, VFX and graphic design.</p>
+    <div class="contact">
+      nika.jakopanec@gmail.com<br>
+      +385 95 396 9557<br>
+      nikssi.github.io
+    </div>
+  </div>
+  <div class="art">
+    <img class="a1" src="assets/img/frog-render.jpg" alt="">
+    <img class="a2" src="assets/img/monster.jpg" alt="">
+    <img class="a3" src="assets/img/lamp-2.jpg" alt="">
+  </div>
+</section>
+
+<section class="page toc">
+  <p class="eyebrow">Contents</p>
+  <h2>Selected work</h2>
+  <ol id="toc"></ol>
+</section>
+
+<div id="projects"></div>
+
+<section class="page back">
+  <div>
+    <h2>Thank you for looking</h2>
+    <a class="mail" href="mailto:nika.jakopanec@gmail.com">nika.jakopanec@gmail.com</a>
+    <p>+385 95 396 9557 · Velika Gorica, Croatia<br>
+    Animations and more process images: <a href="https://nikssi.github.io">nikssi.github.io</a></p>
+  </div>
+</section>
+
+<script src="assets/projects.js"></script>
+<script>
+  const pad = n => String(n).padStart(2, "0");
+  const label = id => (CATEGORIES.find(c => c.id === id) || {}).label || id;
+  const total = PROJECTS.length;
+
+  document.getElementById("toc").innerHTML = PROJECTS.map((p, i) => {
+    const m = p.media[0];
+    const cover = p.cover || m.img || m.poster;
+    return `<li><img src="assets/img/${cover}" alt=""><div><div class="n">${pad(i + 1)}</div><div class="t">${p.title}</div><div class="s">${p.short}</div></div></li>`;
+  }).join("");
+
+  // At most 4 items per page; slides with text are shown whole.
+  document.getElementById("projects").innerHTML = PROJECTS.map((p, i) => {
+    const items = p.media.slice(0, 4);
+    const figs = items.map(m => {
+      const graphic = p.category.includes("graphic");
+      const whole = p.coverFit === "contain" || graphic;
+      const cls = [m.video ? "video" : "", whole ? "contain" : "", graphic ? "light" : ""].join(" ");
+      return `<figure class="${cls}"><img src="assets/img/${m.img || m.poster}" alt=""><figcaption>${m.caption || ""}</figcaption></figure>`;
+    }).join("");
+    return `
+    <section class="page project">
+      <div class="info">
+        <p class="eyebrow">${p.category.map(label).join(" · ")}</p>
+        <h2>${p.title}</h2>
+        <p class="desc">${p.text}</p>
+        <ul class="tags">${p.tools.map(t => `<li>${t}</li>`).join("")}</ul>
+        <div class="num">${pad(i + 1)}</div>
+      </div>
+      <div class="gallery g${items.length}">${figs}</div>
+      <div class="foot"><span>Nika Jakopanec · Portfolio</span><span>${pad(i + 1)} / ${pad(total)}</span></div>
+    </section>`;
+  }).join("");
+
+  // Show tall images whole instead of cropping them into a wide frame
+  document.querySelectorAll(".gallery figure img").forEach(img => {
+    const fit = () => {
+      const fig = img.parentElement;
+      const imgRatio = img.naturalWidth / img.naturalHeight;
+      const boxRatio = fig.clientWidth / fig.clientHeight;
+      if (imgRatio < boxRatio * 0.7 || imgRatio > boxRatio * 1.6) fig.classList.add("contain");
+    };
+    img.complete ? fit() : img.addEventListener("load", fit);
+  });
+</script>
+</body>
+</html>
