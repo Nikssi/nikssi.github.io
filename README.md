@@ -29,3 +29,5 @@ You get a link like `nika-jakopanec.netlify.app` and can rename it in Site setti
 
 The CVs and PDF already point to **https://nikssi.github.io**, so the GitHub username
 is `Nikssi` and the repository must be named `nikssi.github.io`.
+
+When you change the site, raise the `?v=` number on the style and script links in `index.html` (and `portfolio-print.html`) so visitors get the new files instead of a cached copy.
