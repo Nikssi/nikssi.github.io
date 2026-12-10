@@ -6,6 +6,8 @@
 // cover: optional image for the grid tile (defaults to the first media item)
 // coverFit: "contain" shows the whole cover (use for slides with text)
 // feature: true makes the tile twice as wide on the website
+// labelled: true when the images already have their name written on them (hides PDF captions)
+// pdf: optional list of media numbers (from 0) to show in the PDF instead of the first four
 // media: { img: "file.jpg", caption: "..." } or { video: "file.mp4", poster: "poster.jpg", caption: "..." }
 
 window.PROJECTS = [
@@ -16,108 +18,126 @@ window.PROJECTS = [
     short: "Full character pipeline in Blender",
     category: ["character", "3d"],
     tools: ["Blender"],
+    pdf: [0, 3, 6],
+    labelled: true,
     text: "A stylised frog character taken through the whole character pipeline: blockout from front and side references, sculpting, retopology for clean topology, UV unwrapping, baking normal and AO maps, hand-painted textures, an armature with IK controls and weight painting.",
     media: [
       { img: "frog-render.jpg", caption: "Final render" },
-      { img: "frog-tpose.jpg", caption: "T-pose presentation" },
-      { img: "frog-blockout.jpg", caption: "Blockout and modifier stack" },
-      { img: "frog-retopo.jpg", caption: "Retopology of hands and feet" },
-      { img: "frog-uv.jpg", caption: "UV unwrap" },
-      { img: "frog-texture.jpg", caption: "Texture painting" },
-      { img: "frog-rig.jpg", caption: "Armature and weight painting" }
-    ]
-  },  {
-    id: "caveman",
-    title: "Caveman – from sketch to 3D character",
-    short: "Concept, sculpt, textures and rig",
-    category: ["character", "3d"],
-    tools: ["Sketching", "Blender"],
-    text: "A character designed on paper and then built in 3D. I drew the concept, a front and side turnaround and a major-shapes breakdown, then sculpted him, retopologised the sculpt, unwrapped the UVs, baked and hand-painted the textures and rigged him for posing.",
-    media: [
-      { img: "caveman-3d.jpg", caption: "Final textured and posed character" },
-      { img: "caveman-head.jpg", caption: "Head with painted textures" },
-      { img: "caveman-sculpt.jpg", caption: "Sculpt" },
-      { img: "caveman-sketch.jpg", caption: "Concept sketch" },
-      { img: "caveman-front.jpg", caption: "Front and side turnaround" },
-      { img: "caveman-shapes.jpg", caption: "Major shapes" }
+      { img: "frog-blockout.jpg", caption: "Blockout built from simple shapes" },
+      { img: "frog-sculpt.jpg", caption: "Sculpt" },
+      { img: "frog-topology.jpg", caption: "Retopology – head, hand and full body" },
+      { img: "frog-uv.jpg", caption: "UV unwrap and checker test" },
+      { img: "frog-texture.jpg", caption: "Hand-painted textures with baked normal and AO maps" },
+      { img: "frog-weights.jpg", caption: "Weight painting" },
+      { img: "frog-rig.jpg", caption: "Armature with IK controls" }
     ]
   },
   {
-    id: "lamp",
-    title: "Art Deco table lamp",
-    short: "Final 3D project – modelling, materials, render",
-    category: ["3d"],
-    tools: ["Blender"],
-    text: "Final project of the 3D modelling module. I researched Art Deco architecture and lamps, then modelled a table lamp with a geometric shade and a crossed wooden base, unwrapped it, built the materials and lit it for studio renders.",
-    media: [
-      { img: "lamp-2.jpg", caption: "Front view" },
-      { img: "lamp-1.jpg", caption: "Three-quarter view" },
-      { img: "lamp-ref.jpg", caption: "Reference board" },
-      { img: "lamp-model.jpg", caption: "Modelling the shade" },
-      { img: "lamp-uv.jpg", caption: "Modelling the base details" },
-      { img: "lamp-shade.jpg", caption: "Materials and texturing" },
-      { img: "lamp-3.jpg", caption: "Final render" }
-    ]
-  },  {
     id: "campsite",
     feature: true,
     title: "Campsite – VFX in Unity",
-    short: "Smoke, rain, lightning and day-to-night",
-    category: ["vfx", "games-ui"],
-    tools: ["Unity", "Particle System"],
-    text: "A low-poly island campsite built in Unity to practise real-time effects: campfire smoke, rain, lightning flashes, water ripples, a flying butterfly and a change from day to night.",
+    short: "Low-poly island, smoke, rain, lightning and day-to-night",
+    category: ["vfx", "games-ui", "3d"],
+    tools: ["Blender", "Unity", "Particle System"],
+    labelled: true,
+    pdf: [0, 3, 4],
+    text: "A low-poly island campsite. I modelled every asset in Blender – tent, campfire, trees, boat, fish, butterfly and props – then built the scene in Unity to practise real-time effects: campfire smoke, rain, lightning flashes, water ripples, a butterfly flying along a curve and a change from day to night. The skybox and water shader come from free Unity asset packs, and the butterfly path uses the BG Curve plugin.",
     media: [
       { video: "camp-day.mp4", poster: "poster-camp-day.jpg", caption: "Day" },
       { video: "camp-storm.mp4", poster: "poster-camp-storm.jpg", caption: "Rain and lightning" },
       { video: "camp-night.mp4", poster: "poster-camp-night.jpg", caption: "Night" },
-      { img: "vfx-smoke.jpg", caption: "Campfire smoke setup" },
-      { img: "vfx-water.jpg", caption: "Water circles" },
-      { img: "vfx-butterfly.jpg", caption: "Butterfly on a curve" }
+      { img: "camp-assets.jpg", caption: "Low-poly assets, all modelled in Blender" },
+      { img: "camp-smoke.jpg", caption: "Campfire smoke particle system" },
+      { img: "camp-water.jpg", caption: "Water ripples from an animated texture sheet" },
+      { img: "camp-butterfly.jpg", caption: "Butterfly following a curve path" }
     ]
-  },  {
-    id: "object-find",
-    cover: "of-scenes.jpg",
-    title: "Object Find – detective game UI",
-    short: "Menus, in-game phone and room scenes",
-    category: ["games-ui"],
-    tools: ["UI design", "Level concept"],
-    text: "A hidden-object detective game. The player searches dark rooms for missing items and clues, and uses an in-game phone to call characters, read notes and send evidence to the lab. I designed the main menu, the options and credits screens, the phone interface and the navigation between rooms.",
-    media: [
-      { img: "of-menu.jpg", caption: "Main menu" },
-      { img: "of-room.jpg", caption: "Exploring a room" },
-      { img: "of-phone.jpg", caption: "In-game phone" },
-      { img: "of-call.jpg", caption: "Calling the butler" },
-      { img: "of-bedroom.jpg", caption: "Bedroom scene" },
-      { img: "of-desk.jpg", caption: "Study scene" },
-      { img: "of-moodboard.jpg", caption: "Mood board" },
-      { img: "of-iso.jpg", caption: "Room concept" }
-    ]
-  },  {
+  },
+  {
     id: "robots",
     title: "Rusty robot",
-    short: "Modelling, PBR texturing, lighting, animation",
+    short: "High/low poly, PBR textures, rig and animation",
     category: ["character", "3d"],
     tools: ["Blender", "Substance Painter"],
-    text: "A small worn-out robot taken from model to final shot: hard-surface modelling, rusty PBR textures in Substance Painter, a simple rig, studio and HDRI lighting, and a walk through a sci-fi room. Also included: a playful pink robot with a short idle animation.",
+    labelled: true,
+    pdf: [0, 5, 8],
+    text: "A small worn-out robot that I modelled, textured, rigged and animated, together with the sci-fi room he walks through. I modelled high-poly and low-poly versions in Blender, unwrapped the low poly into one texture set, baked and painted rusty PBR textures in Substance Painter, rigged him with 58 bones and animated a walk and a wave. I also modelled and textured the whole room; a few of its materials come from BlenderKit.",
     media: [
       { img: "robot-room.jpg", caption: "Final scene – sci-fi room" },
-      { img: "robot-front.jpg", caption: "Studio render" },
+      { video: "robot-walk.mp4", poster: "poster-robot-walk.jpg", caption: "Walk through the room" },
+      { video: "robot.mp4", poster: "poster-robot-v.jpg", caption: "Wave animation" },
       { img: "robot-turn.jpg", caption: "Turnaround" },
-      { img: "robot-wire.jpg", caption: "Wireframe" },
-      { img: "robot-hdri.jpg", caption: "HDRI lighting test" },
-      { img: "robot-wave.jpg", caption: "Animation frame" },
-      { video: "robot.mp4", poster: "poster-robot-v.jpg", caption: "Animation" },
       { img: "robot-1.jpg", caption: "Foggy room with headlight" },
-      { img: "robot-2.jpg", caption: "Pink robot" },
-      { video: "robot-lady.mp4", poster: "poster-robot-lady.jpg", caption: "Pink robot – animation" }
+      { img: "robot-hplp.jpg", caption: "High poly vs low poly" },
+      { img: "robot-topology.jpg", caption: "Low-poly topology" },
+      { img: "robot-uv.jpg", caption: "UV unwrap" },
+      { img: "robot-texture.jpg", caption: "PBR texture maps from Substance Painter" },
+      { img: "robot-rig.jpg", caption: "Rig" }
     ]
-  },  {
+  },
+  {
+    id: "caveman",
+    title: "Caveman – 3D character",
+    short: "Sculpt, retopology, textures and rig",
+    category: ["character", "3d"],
+    tools: ["Blender"],
+    labelled: true,
+    pdf: [0, 1, 4],
+    text: "A stylised caveman built in 3D from concept drawings by my professor. I blocked him out from simple shapes, sculpted the details, retopologised the sculpt for clean topology, unwrapped the UVs, baked normal and AO maps, hand-painted the textures and rigged him with IK controls so he can be posed.",
+    media: [
+      { img: "caveman-final.jpg", caption: "Final render, posed" },
+      { img: "caveman-texture.jpg", caption: "Hand-painted textures with baked normal and AO maps" },
+      { img: "caveman-blockout.jpg", caption: "Blockout built from simple shapes" },
+      { img: "caveman-sculpt.jpg", caption: "Sculpt" },
+      { img: "caveman-topology.jpg", caption: "Retopology – head, hand and full body" },
+      { img: "caveman-uv.jpg", caption: "UV unwrap and checker test" },
+      { img: "caveman-weights.jpg", caption: "Weight painting" },
+      { img: "caveman-rig.jpg", caption: "Armature with IK controls" }
+    ]
+  },
+  {
+    id: "lamp",
+    title: "3D modelled Art Deco lamp",
+    short: "Sketch, modelling, UVs, materials and render",
+    category: ["3d"],
+    tools: ["Blender"],
+    labelled: true,
+    pdf: [0, 3, 4],
+    text: "My final project for the 3D modelling module. Inspired by Art Deco architecture and lamps, I sketched the shade, then modelled a table lamp with a geometric stained-glass shade and a crossed metal base, unwrapped the UVs, set up the glass and metal materials and lit it for studio renders.",
+    media: [
+      { img: "lamp-render-1.jpg", caption: "Final render" },
+      { img: "lamp-render-2.jpg", caption: "Three-quarter view" },
+      { img: "lamp-material.jpg", caption: "Stained-glass shade, lit from inside" },
+      { img: "lamp-sketch.jpg", caption: "My sketch of the shade design" },
+      { img: "lamp-model.jpg", caption: "Modelling and topology – full lamp, shade and bulb socket" },
+      { img: "lamp-uv.jpg", caption: "UV unwrap and checker test" },
+      { img: "lamp-render-3.jpg", caption: "Final render from below" }
+    ]
+  },
+  {
+    id: "object-find",
+    title: "Object Find – detective game concept",
+    short: "Clickable Keynote prototype: rooms, menus and in-game phone",
+    category: ["games-ui"],
+    tools: ["Floorplanner", "Photoshop", "InDesign", "Keynote"],
+    labelled: true,
+    pdf: [0, 1, 3],
+    text: "A concept for a hidden-object detective game, presented as a clickable Keynote prototype: you click through it to move between rooms, open the phone, read notes, call characters and get back to the menu. I built every room in Floorplanner, took screenshots and edited them in Photoshop to make them dark, add blood and clues, then designed the game UI on top – main menu, options, credits, pause menu, room navigation and a full in-game phone.",
+    media: [
+      { img: "of-cover.jpg", caption: "Crime scene room with the game UI" },
+      { img: "of-before-after.jpg", caption: "Room built in Floorplanner, then edited in Photoshop" },
+      { img: "of-rooms.jpg", caption: "All six rooms" },
+      { img: "of-menus.jpg", caption: "Main menu, options, credits and pause menu" },
+      { img: "of-phone.jpg", caption: "In-game phone screens" },
+      { img: "of-flow.jpg", caption: "How the prototype screens link" }
+    ]
+  },
+  {
     id: "bust-lighting",
     title: "Lighting study – classical bust",
-    short: "One model, nine lighting moods",
+    short: "Recreating nine reference lighting setups",
     category: ["3d"],
     tools: ["Blender", "Lighting", "Colour"],
-    text: "A lighting and colour exercise on a scanned classical bust: the same model lit nine ways, from a single hard key light and black-and-white to complementary colour schemes like orange/teal and red/green, to show how light alone changes the mood of a shot.",
+    text: "A lighting exercise: our professor gave us a set of reference photos, and the task was to recreate the lighting of each one in Blender on a classical bust. I matched nine of them, from a single hard light and black-and-white to colour schemes like orange/teal and red/green, setting up every light, colour and the background myself.",
     media: [
       { img: "bust-pinktealyellow.jpg", caption: "Pink, teal and yellow" },
       { img: "bust-orangeteal.jpg", caption: "Orange and teal" },
@@ -129,118 +149,113 @@ window.PROJECTS = [
       { img: "bust-bw.jpg", caption: "Black and white" },
       { img: "bust-black.jpg", caption: "Single hard light" }
     ]
-  },  {
+  },
+  {
     id: "monster",
     title: "Fluffy monster",
-    short: "Stylised creature with particle hair",
+    short: "Particle fur, IK rig and a jump animation",
     category: ["character", "vfx", "3d"],
-    tools: ["Blender"],
-    text: "A small horned creature covered in particle hair, rendered as a still and as a short walk animation.",
+    tools: ["Blender", "Particle hair", "Hair dynamics"],
+    labelled: true, pdf: [0, 4, 6],
+    text: "A small horned creature that I modelled, covered in fur, rigged and animated in Blender. The fur is a particle hair system: a weight-painted density map keeps it off the face, horns and legs, 100 guide hairs drive about 10,000 interpolated child strands, and hair dynamics make it bounce as he jumps. The legs use an IK rig with knee poles.",
     media: [
-      { img: "monster.jpg", caption: "Render" },
-      { video: "monster.mp4", poster: "poster-monster-v.jpg", caption: "Walk with hair" }
+      { img: "mon-cover.jpg", caption: "Fluffy monster" },
+      { video: "monster.mp4", poster: "poster-monster-v.jpg", caption: "Jump animation with hair dynamics" },
+      { img: "mon-turn.jpg", caption: "Turnaround" },
+      { img: "mon-model.jpg", caption: "Model under the hair" },
+      { img: "mon-hair.jpg", caption: "Particle hair" },
+      { img: "mon-rig.jpg", caption: "Rig" },
+      { img: "mon-jump.jpg", caption: "Jump key poses" }
     ]
-  },  {
+  },
+  {
     id: "props",
     title: "Props",
-    short: "Axe, sword, knife, stool, mouse",
+    short: "Axe, sword, knife, stool, mouse and clock",
     category: ["3d"],
-    tools: ["Blender"],
-    text: "A set of props: a stylised fantasy axe and a long sword with textured materials, a kitchen knife in steel and wood, and clay renders of a bentwood bar stool and an ergonomic vertical mouse modelled from reference.",
+    tools: ["Blender", "Sculpting", "Baking", "UV unwrapping"],
+    labelled: true, pdf: [0, 1, 7],
+    text: "Six props from my 3D modelling classes, all modelled by me in Blender. The fantasy axe was sculpted in high poly, then baked (AO and normal map) onto a 494-face low-poly version and painted. The rest: a sword with a ringed grip, a kitchen knife, a bentwood bar stool, a vertical mouse built step by step from reference photos, and a retro table clock unwrapped and checked with a UV grid. The knife handle uses a free wood texture from Poly Haven.",
     media: [
-      { img: "prop-axe.jpg", caption: "Fantasy axe" },
-      { img: "prop-sword.jpg", caption: "Long sword" },
+      { img: "prop-cover.jpg", caption: "Props" },
+      { img: "prop-axe.jpg", caption: "Axe – high to low poly bake" },
+      { img: "prop-axe-maps.jpg", caption: "Axe – texture maps" },
+      { img: "prop-sword.jpg", caption: "Sword" },
       { img: "prop-knife.jpg", caption: "Kitchen knife" },
-      { img: "prop-stool.jpg", caption: "Bar stool – clay render" },
-      { img: "prop-mouse.jpg", caption: "Vertical mouse – clay render" }
+      { img: "prop-stool.jpg", caption: "Bentwood bar stool" },
+      { img: "prop-mouse.jpg", caption: "Vertical mouse – modelling steps" },
+      { img: "prop-clock.jpg", caption: "Retro table clock – UV unwrap" }
     ]
   },
   {
     id: "camera",
     title: "Compact camera",
-    short: "Hard-surface product model",
+    short: "Hard-surface model: boolean blockout to subdivision",
     category: ["3d"],
-    tools: ["Blender"],
-    text: "A compact digital camera modelled from reference, with buttons, lens barrel and a working screen texture.",
+    tools: ["Blender", "Hard surface", "Booleans", "Subdivision"],
+    labelled: true, pdf: [0, 1, 3],
+    text: "A compact Sony camera that I modelled in Blender from reference photos. I started with a low-poly blockout cut with boolean cutters, then rebuilt it as a clean subdivision model, added the lettering as text decals shrinkwrapped onto the body, and set up metal, plastic and glass materials. The metal textures come from free PBR texture packs and the screen overlay is a stock viewfinder graphic; here the screen shows my own campsite render.",
     media: [
-      { img: "camera-2.jpg", caption: "Front" },
-      { img: "camera-1.jpg", caption: "Back" }
+      { img: "camera-cover.jpg", caption: "Compact camera" },
+      { img: "camera-views.jpg", caption: "Front, back and top" },
+      { img: "camera-low.jpg", caption: "Low-poly blockout" },
+      { img: "camera-high.jpg", caption: "Low poly to high poly" }
     ]
-  },  {
+  },
+  {
     id: "environments",
     feature: true,
     title: "3D environments & nature",
-    short: "Corridor, interior, desert, house, trees",
+    short: "Corridor, living room, desert, house and trees",
     category: ["3d"],
-    tools: ["Blender"],
-    text: "Environment studies: a sci-fi corridor, a living room interior, a desert at sunset, a half-timbered house, and two trees – one green and one in blossom.",
+    tools: ["Blender", "Trim sheets", "Modular"],
+    labelled: true, pdf: [0, 1, 4],
+    text: "Class assignments, each made to a brief from our professor: a sci-fi corridor of simple modular pieces (198 faces) with all detail from a trim sheet, a living room with an armchair I modelled, a displaced desert terrain, a modular half-timbered house and two trees. Textures are from free PBR sites, Textures.com and Poly Haven; the capybara picture is from Pixabay.",
     media: [
       { img: "hallway.jpg", caption: "Sci-fi corridor" },
-      { img: "interior.jpg", caption: "Living room" },
-      { img: "desert.jpg", caption: "Desert at sunset" },
-      { img: "env-house.jpg", caption: "Half-timbered house" },
-      { img: "nature-tree.jpg", caption: "Tree" },
-      { img: "nature-blossom.jpg", caption: "Blossoming tree" }
+      { img: "env-corridor.jpg", caption: "Corridor – low poly and trim sheet" },
+      { img: "env-interior.jpg", caption: "Living room" },
+      { img: "env-sofa.jpg", caption: "Armchair" },
+      { img: "env-desert.jpg", caption: "Desert at sunset" },
+      { img: "env-house2.jpg", caption: "Half-timbered house" },
+      { img: "env-trees.jpg", caption: "Trees" }
     ]
-  },  {
+  },
+  {
     id: "simulations",
     title: "Simulation studies",
-    short: "Cloth, hair, water, rigid and soft body",
+    short: "Cloth, hair, fluid, rigid and soft body",
     category: ["vfx"],
-    tools: ["Blender"],
-    text: "Short physics studies in Blender: cloth on an animated character, hair dynamics, fluid, falling rigid bodies and a soft-body gummy bear.",
+    tools: ["Blender", "Cloth", "Fluid", "Rigid & soft body"],
+    labelled: true, pdf: [0, 1, 3],
+    text: "Physics exercises from my VFX class, each one set up and baked in Blender: cloth on a walking stick-figure character, a hair groom settling with hair dynamics, water poured into a cup with the fluid solver, a rigid-body tower knocked down by a ball, and soft-body gummies dropped into a funnel and down a flight of stairs.",
     media: [
-      { video: "cloth.mp4", poster: "poster-cloth.jpg", caption: "Cloth" },
-      { video: "hair.mp4", poster: "poster-hair.jpg", caption: "Hair" },
-      { video: "water.mp4", poster: "poster-water.jpg", caption: "Fluid" },
-      { video: "rigidbody.mp4", poster: "poster-rigidbody.jpg", caption: "Rigid body" },
-      { video: "softbody.mp4", poster: "poster-softbody.jpg", caption: "Soft body" }
+      { img: "sim-sheet.jpg", caption: "Simulation studies" },
+      { video: "cloth.mp4", poster: "poster-cloth.jpg", caption: "Cloth on a walking character" },
+      { video: "hair.mp4", poster: "poster-hair.jpg", caption: "Hair dynamics" },
+      { video: "water.mp4", poster: "poster-water.jpg", caption: "Fluid – water filling a cup" },
+      { video: "rigidbody.mp4", poster: "poster-rigidbody.jpg", caption: "Rigid body – tower knocked down" },
+      { video: "softbody.mp4", poster: "poster-softbody.jpg", caption: "Soft body – gummy bear" },
+      { video: "stairs.mp4", poster: "poster-stairs.jpg", caption: "Soft body – down the stairs" }
     ]
-  },  {
-    id: "greens-journey",
-    coverFit: "contain",
-    title: "Green's Journey",
-    short: "Interactive story game in InDesign",
-    category: ["games-ui"],
-    tools: ["InDesign"],
-    text: "A clickable story game about a little alien called Green who visits four planets looking for a new home. Every choice changes who he befriends. I designed the title screen, buttons and story screens and linked them into an interactive prototype.",
-    media: [
-      { img: "gj-title.jpg", caption: "Title screen" },
-      { img: "gj-play.jpg", caption: "Play button" },
-      { img: "gj-planet.jpg", caption: "A choice screen" },
-      { img: "gj-end.jpg", caption: "Ending" },
-      { img: "space-ui.jpg", caption: "Related exercise: 3D scene with game HUD" }
-    ]
-  },  {
+  },
+  {
     id: "flyers",
     coverFit: "contain",
     title: "Posters, flyers & logo",
-    short: "Print design and a 3D logo",
+    short: "Print design and an animated 3D logo",
     category: ["graphic"],
-    tools: ["Photoshop", "Illustrator", "Blender"],
-    text: "Print work: a flyer for a club opening night with neon type over a crowd photo, and a two-sided programme for a three-day dog show with illustrated dogs. Also a logo for Zenith, built and lit in 3D.",
+    tools: ["Photoshop", "Illustrator", "InDesign", "Blender"],
+    text: "Print work: a flyer for a club opening night, where I designed the Happy Elixir logo and the neon type and edited the crowd photo, and a two-sided programme for a three-day dog show in Zagreb. The photo and the dog illustration are downloaded images and the round logo belongs to the Croatian Kennel Club (HKS); the layout, type and editing are mine. Also Zenith, a logo I designed, built and animated in Blender.",
     media: [
       { img: "flyer-elixir.jpg", caption: "Opening night flyer" },
       { img: "flyer-dog-1.jpg", caption: "Dog show – front" },
       { img: "flyer-dog-2.jpg", caption: "Dog show – programme" },
-      { img: "logo-zenith.jpg", caption: "Zenith – 3D logo" }
+      { img: "logo-zenith.jpg", caption: "Zenith – 3D logo" },
+      { video: "logo-zenith.mp4", poster: "poster-logo.jpg", caption: "Zenith – logo animation" }
     ]
-  },  {
-    id: "colour",
-    cover: "colour-4.jpg",
-    coverFit: "contain",
-    title: "Colour psychology in games",
-    short: "Presentation design",
-    category: ["graphic", "games-ui"],
-    tools: ["PowerPoint"],
-    text: "A presentation on how games use colour: emotion, colour grading, branding, readability and colour as a game mechanic, with examples from well-known games.",
-    media: [
-      { img: "colour-1.jpg", caption: "Title slide" },
-      { img: "colour-2.jpg", caption: "Colour grading" },
-      { img: "colour-3.jpg", caption: "Colour and meaning" },
-      { img: "colour-4.jpg", caption: "Colour as a mechanic" }
-    ]
-  },];
+  }
+];
 
 window.CATEGORIES = [
   { id: "all", label: "All" },

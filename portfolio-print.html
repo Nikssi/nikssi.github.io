@@ -2,8 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Nika Jakopanec – Portfolio</title>
-<!-- Source of Nika_Jakopanec_Portfolio.pdf. Open in Chrome → Print → Save as PDF (landscape, no margins, background graphics on). -->
+<title>Nika Jakopanec Strott – Portfolio</title>
+<!-- Source of Nika_Jakopanec_Strott_Portfolio.pdf. Open in Chrome → Print → Save as PDF (landscape, no margins, background graphics on). -->
 <style>
   @page { size: A4 landscape; margin: 0; }
   :root { --blue: #c5dbe9; --blue-soft: #e6f0f7; --accent: #3d6e91; --ink: #1d2733; --muted: #5b6875; --line: #dce6ee; }
@@ -51,6 +51,7 @@
   .gallery img { width: 100%; height: 100%; object-fit: cover; display: block; }
   .gallery figure.contain img { object-fit: contain; }
   .gallery figure.contain.light { background: #eef3f7; }
+  .gallery figure.contain.studio { background: #48494d; }
   .gallery figcaption { position: absolute; left: 2.5mm; bottom: 2.5mm; background: rgba(255,255,255,.92); font-size: 7.5pt; padding: .6mm 2.4mm; border-radius: 10mm; }
   .gallery figure.video::after { content: "▶ video on website"; position: absolute; right: 2.5mm; top: 2.5mm; background: var(--accent); color: #fff; font-size: 7pt; padding: .6mm 2.4mm; border-radius: 10mm; }
   .g1 { grid-template: 1fr / 1fr; }
@@ -71,7 +72,7 @@
 <section class="page cover">
   <div class="text">
     <p class="eyebrow">Portfolio · 2026</p>
-    <h1>Nika <strong>Jakopanec</strong></h1>
+    <h1>Nika <strong>Jakopanec Strott</strong></h1>
     <p class="lead">Junior 3D &amp; Visual Designer. 3D models, characters, game UI, VFX and graphic design.</p>
     <div class="contact">
       nika.jakopanec@gmail.com<br>
@@ -81,8 +82,8 @@
   </div>
   <div class="art">
     <img class="a1" src="assets/img/frog-render.jpg" alt="">
-    <img class="a2" src="assets/img/monster.jpg" alt="">
-    <img class="a3" src="assets/img/lamp-2.jpg" alt="">
+    <img class="a2" src="assets/img/mon-cover.jpg" alt="">
+    <img class="a3" src="assets/img/lamp-render-1.jpg" alt="">
   </div>
 </section>
 
@@ -117,12 +118,13 @@
 
   // At most 4 items per page; slides with text are shown whole.
   document.getElementById("projects").innerHTML = PROJECTS.map((p, i) => {
-    const items = p.media.slice(0, 4);
+    const items = p.pdf ? p.pdf.map(i => p.media[i]) : p.media.slice(0, 4);
     const figs = items.map(m => {
       const graphic = p.category.includes("graphic");
-      const whole = p.coverFit === "contain" || graphic;
-      const cls = [m.video ? "video" : "", whole ? "contain" : "", graphic ? "light" : ""].join(" ");
-      return `<figure class="${cls}"><img src="assets/img/${m.img || m.poster}" alt=""><figcaption>${m.caption || ""}</figcaption></figure>`;
+      const whole = p.coverFit === "contain" || graphic || (p.labelled && m !== p.media[0]);
+      const cls = [m.video ? "video" : "", whole ? "contain" : "", graphic ? "light" : "", p.labelled ? "studio" : ""].join(" ");
+      const cap = p.labelled && m !== p.media[0] ? "" : `<figcaption>${m.caption || ""}</figcaption>`;
+      return `<figure class="${cls}"><img src="assets/img/${m.img || m.poster}" alt="">${cap}</figure>`;
     }).join("");
     return `
     <section class="page project">
@@ -134,7 +136,7 @@
         <div class="num">${pad(i + 1)}</div>
       </div>
       <div class="gallery g${items.length}">${figs}</div>
-      <div class="foot"><span>Nika Jakopanec · Portfolio</span><span>${pad(i + 1)} / ${pad(total)}</span></div>
+      <div class="foot"><span>Nika Jakopanec Strott · Portfolio</span><span>${pad(i + 1)} / ${pad(total)}</span></div>
     </section>`;
   }).join("");
 
