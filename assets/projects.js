@@ -34,6 +34,23 @@ window.PROJECTS = [
     ]
   },
   {
+    id: "untilus",
+    cover: "uu-tile.jpg",
+    title: "UntilUs – app concept",
+    short: "App concept, user stories, brand and clickable prototype",
+    category: ["games-ui"],
+    tools: ["UX design", "User stories", "HTML prototype", "AI tools"],
+    labelled: true,
+    pdfBg: "#FFF9F5",
+    pdf: [0, 1, 2],
+    text: "My own app idea: a private shared space for couples in a long distance relationship. I wrote the requirements and 13 detailed user stories and made all the product decisions. The brand and clickable prototype were made with AI tools from my brief and stories.",
+    media: [
+      { img: "uu-cover.jpg", caption: "UntilUs" },
+      { img: "uu-dark.jpg", caption: "Night mode" },
+      { img: "uu-brand.jpg", caption: "Logo, colours and type" }
+    ]
+  },
+  {
     id: "campsite",
     feature: true,
     title: "Campsite – VFX in Unity",
@@ -73,24 +90,6 @@ window.PROJECTS = [
       { img: "robot-uv.jpg", caption: "UV unwrap" },
       { img: "robot-texture.jpg", caption: "PBR texture maps from Substance Painter" },
       { img: "robot-rig.jpg", caption: "Rig" }
-    ]
-  },
-  {
-    id: "untilus",
-    cover: "uu-tile.jpg",
-    title: "UntilUs – app concept",
-    short: "App concept, user stories, brand and clickable prototype",
-    category: ["games-ui"],
-    tools: ["UX design", "User stories", "HTML prototype", "AI tools"],
-    labelled: true,
-    pdfBg: "#FFF9F5",
-    pdf: [0, 1, 3],
-    text: "My own app idea: a private shared space for couples in a long distance relationship. I wrote the requirements and 13 detailed user stories and made all the product decisions. The brand and clickable prototype were made with AI tools from my brief and stories.",
-    media: [
-      { img: "uu-cover.jpg", caption: "UntilUs" },
-      { img: "uu-screens.jpg", caption: "App screens" },
-      { img: "uu-dark.jpg", caption: "Night mode" },
-      { img: "uu-brand.jpg", caption: "Logo, colours and type" }
     ]
   },
   {
