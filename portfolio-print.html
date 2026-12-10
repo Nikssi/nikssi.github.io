@@ -124,7 +124,8 @@
       const whole = p.coverFit === "contain" || graphic || (p.labelled && m !== p.media[0]);
       const cls = [m.video ? "video" : "", whole ? "contain" : "", graphic ? "light" : "", p.labelled ? "studio" : ""].join(" ");
       const cap = p.labelled && m !== p.media[0] ? "" : `<figcaption>${m.caption || ""}</figcaption>`;
-      return `<figure class="${cls}"><img src="assets/img/${m.img || m.poster}" alt="">${cap}</figure>`;
+      const bg = p.pdfBg && whole ? ` style="background:${p.pdfBg}"` : "";
+      return `<figure class="${cls}"${bg}><img src="assets/img/${m.img || m.poster}" alt="">${cap}</figure>`;
     }).join("");
     return `
     <section class="page project">

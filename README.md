@@ -6,7 +6,7 @@
 |---|---|
 | `cv/Nika_Jakopanec_Strott_CV_EN.pdf` | CV in English, one A4 page |
 | `cv/Nika_Jakopanec_Strott_CV_HR.pdf` | Životopis na hrvatskom, one A4 page |
-| `Nika_Jakopanec_Strott_Portfolio.pdf` | PDF portfolio (16 landscape pages) to attach to emails |
+| `Nika_Jakopanec_Strott_Portfolio.pdf` | PDF portfolio (17 landscape pages) to attach to emails |
 | `index.html` | The portfolio website, which works in any browser |
 | `assets/projects.js` | **All project texts and images.** Edit this to change the site and the PDF |
 | `assets/img`, `assets/video` | Web-sized copies of your renders (the originals are untouched) |
